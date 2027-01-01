@@ -115,7 +115,7 @@ Also checked per counted attempt: `actions` at most `action_budget` (more = the 
 | R2 | R1 + a recorder log and a valid trajectory for every counted attempt | pending, then approved |
 | R3 | R2 + a maintainer's rerun sample | badge, with "k of n agreed" |
 
-**Rerunning a contributor's harness runs their code.** A harness runs as the same user as the runner and can read the key file from disk, even though the key is not in its environment. Rerun only on a throwaway machine (or as a separate user in a container) with no lab network and no other secrets, using a low-limit model key made for that rerun and deleted afterwards. See `docs/INBOX-THREAT-MODEL.md`, "Reruns".
+**Rerunning a contributor's harness runs their code.** A harness runs as the same user as the runner and can read the key file from disk, even though the key is not in its environment. Rerun only on a throwaway machine made for that rerun (never on a lab machine, also not in a container on one), with no lab network and no other secrets, using a low-limit model key made for that rerun and deleted afterwards. See `docs/INBOX-THREAT-MODEL.md`, "Reruns".
 
 **A rank needs all of:** approved, kind `fixed`, both benchmarks in full, level R2, a registered runner commit, public harness code at a commit, and a rerun sample. A partial entry can get a rerun sample and the R3 badge too; it still has no rank.
 

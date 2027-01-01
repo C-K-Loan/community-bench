@@ -39,8 +39,8 @@ a manifest and a meta file. Two more public datasets hold what we accept (runs, 
   key in it is public; our removal only cleans the head, the Hub keeps history. The guide warns about this.
 - The GitHub workflow variant is written but never tried. The Hub-side removal is tried; its limit is in "Takedown".
 - bubblewrap needs unprivileged user namespaces on the host; the watcher refuses to check without the sandbox.
-- Maintainer reruns of a sample run a contributor's harness code. That is a separate step, by hand, and must
-  happen in a throwaway machine without lab access. No policy for it is written yet.
+- Maintainer reruns of a sample run a contributor's harness code. The rules are in "Reruns of a contributor's harness"
+  below; they are not enforced by code, and no rerun has been run yet.
 
 ## Takedown (abusive or illegal content, leaked secrets)
 A pull request is public from the moment it is opened. The three datasets hold nothing private, so a takedown never has to protect

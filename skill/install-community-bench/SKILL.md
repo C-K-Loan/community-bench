@@ -106,4 +106,4 @@ python3 -m cbench.watch --adapter mobile --hub hf:<owner> --state ~/.local/state
 | "The board lost an entry, I edit board.json by hand." | Use `approve`; the board file is written with checks and a lock |
 
 
-**Rerunning a contributor's harness runs their code.** A harness runs as the same user as the runner and can read the key file from disk, even though the key is not in its environment. Rerun only on a throwaway machine (or as a separate user in a container) with no lab network and no other secrets, using a low-limit model key made for that rerun and deleted afterwards. See `docs/INBOX-THREAT-MODEL.md`, "Reruns".
+**Rerunning a contributor's harness runs their code.** A harness runs as the same user as the runner and can read the key file from disk, even though the key is not in its environment. Rerun only on a throwaway machine made for that rerun (never on a lab machine, also not in a container on one), with no lab network and no other secrets, using a low-limit model key made for that rerun and deleted afterwards. See `docs/INBOX-THREAT-MODEL.md`, "Reruns".

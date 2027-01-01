@@ -9,7 +9,7 @@ This repo is that flow, once, for more than one benchmark:
   - `adapters/mobile/`: the Mobile Harness Leaderboard (phone agents on AndroidWorld and MobileWorld).
   - `adapters/weightbench/`: WeightBench. A thin adapter that calls the code of `weightbench-community` at a pinned commit.
 
-Status, 2027-01-01: tested on a local stand-in hub only. No Hugging Face repo, no GitHub repo and no board of this flow is live yet.
+Status, 2027-01-01: live for the mobile adapter. The inbox, runs and results datasets are public on Hugging Face under `CKL/mobile-harness-leaderboard-*` and the check bot runs. Tried on the real Hub with a dummy submission only (submit, sandboxed check, bot answer, reject with file removal); a full entry, approval and reruns have run on the local stand-in only. The bench runner for real entries is not public yet. The weightbench adapter has run on the local stand-in only.
 
 ## The way of a submission
 
