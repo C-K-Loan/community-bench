@@ -53,6 +53,7 @@ class Adapter:
     # does not add the field, and the adapter's board page has to say where the verdict is from.
     names_verdict_source: bool = True
     # people and limits
+    writes_page: bool = True             # False: the board stays in the results repo, the bot never writes to the page
     maintainers: tuple = ()              # hub user names; the first is the one whose own tests do not wait
     max_open_per_author: int = 3
     checks_per_day: int = 12

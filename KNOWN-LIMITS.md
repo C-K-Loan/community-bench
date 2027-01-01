@@ -15,7 +15,7 @@ What the flow does not prove. Said here so that nobody reads more into a board r
 
 ## The core
 
-9. **Tested on a local stand-in hub only.** `HFHub` is the WeightBench class with small changes and was not run against the real Hub from this repo; `delete_pr_files` on the Hub has never been tried.
+9. **Real Hub: rehearsed once.** On 2027-01-01 a dummy pull request went through submit, watcher, sandboxed check, bot answer and a reject with file removal on the real Hub. A full non-dummy entry, approve and the rerun commands have run on the local stand-in hub only. After a removal the earlier commit of a pull request stays readable by its id (`docs/INBOX-THREAT-MODEL.md`, "Takedown").
 10. **Removing a leaked key:** the files can be taken out of the head of a pull request, but the earlier commit stays readable by its id. The key must be replaced at its provider.
 11. **One watcher per state file**, and the board lock is a file lock on one machine. Two maintainers' machines writing one board at the same time are kept apart only by the Hub's "revision moved" refusal.
 12. **The sandbox is bubblewrap**: no network, empty environment, read-only inputs, limits on time, memory and processes. The mobile check parses JSON and reads the first bytes of images; it opens no archive and runs nothing from a submission.

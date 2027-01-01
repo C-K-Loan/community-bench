@@ -274,6 +274,8 @@ def write_board(hub, board: dict, message: str, tmp_dir: Path, *, parent: str, e
 def publish_board(hub, message: str, tmp_dir: Path) -> None:
     """Copy the newest results:board.json to the page. An older board never lands on top of a newer one."""
     from .hub import HubError, Moved
+    if not adapter().writes_page:
+        return
 
     def step():
         page = hub.head(PUBLIC_BOARD_REPO)  # before reading: whoever writes the page after this makes our write fail

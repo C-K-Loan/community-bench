@@ -38,6 +38,7 @@ class Mobile(Adapter):
     verifier_version = "mhl-intake-0.2"
     verdict_source = "claimed"
     maintainers = ("CKL",)
+    writes_page = False   # the leaderboard page is not written by the bot: the board is results:board.json, the page may read it from there
     board_url = "https://huggingface.co/spaces/CKL/mobile-harness-leaderboard"
     limits = Limits(max_files=mc.MAX_FILES, max_tree_bytes=mc.MAX_BYTES, max_file_bytes=mc.MAX_FILE,
                     max_json_bytes=mc.MAX_JSON, allowed_suffixes=mc.SUFFIXES)

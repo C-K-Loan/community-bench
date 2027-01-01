@@ -207,6 +207,14 @@ def test_watcher_starts_each_commit_once(hub, tmp_path):
     assert watch.cycle(hub, state, tpl) == [] and len(log.read_text().splitlines()) == 1
 
 
+def test_page_stays_untouched_when_the_adapter_says_so(hub, tmp_path, monkeypatch):
+    from cbench import common
+    monkeypatch.setattr(common.adapter(), "writes_page", False, raising=False)
+    pr = open_pr(hub, make(tmp_path))
+    intake(hub, pr, tmp_path)
+    assert hub.read("board", "data/board.json") is None and hub.read("results", "board.json") is not None
+
+
 def test_all_authors_together_have_a_daily_limit(hub, tmp_path, monkeypatch):
     import time
     from cbench import common
@@ -305,7 +313,8 @@ def test_sandboxed_run_end_to_end(hub, tmp_path):
            f"{sys.executable} -m cbench.run_local --adapter mobile --hub {hubspec} --pr {{num}} --sha {{sha}} --author {{author}} --work {tmp_path / 'work'} --allow-fake"]
     r = subprocess.run(cmd, cwd=REPO, env=env, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
-    assert board(hub)["entries"][0]["status"] == "pending"
+    stored = json.loads(hub.read("results", "board.json"))   # a real process: the mobile bench keeps the board in the results repo
+    assert stored["entries"][0]["status"] == "pending" and hub.read("board", "data/board.json") is None
     left = [p.name for d in (tmp_path / "work").iterdir() for p in d.iterdir()]
     assert "in" not in left and "verify.log" in left  # the submission is not kept, the log is
 

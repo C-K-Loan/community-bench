@@ -17,7 +17,8 @@ from cbench.hub import LocalHub  # noqa: E402
 def mobile(tmp_path, monkeypatch):
     monkeypatch.setenv("CBENCH_BOARD_LOCK", str(tmp_path / "board.lock"))
     a = common.use("mobile")
-    monkeypatch.setattr(a, "maintainers", ("lead",), raising=False)   # tests do not depend on who maintains the real board
+    monkeypatch.setattr(a, "maintainers", ("lead",), raising=False)
+    monkeypatch.setattr(a, "writes_page", True, raising=False)   # the tests cover the path that also writes the page   # tests do not depend on who maintains the real board
     return a
 
 

@@ -394,7 +394,8 @@ class HFHub:
     def delete_pr_files(self, repo, num, reason) -> bool:
         """Take the files out of the head of the pull request and close it. Returns False: on the Hub the earlier commit of
         the pull request stays readable by its id, so a leaked key is only safe once it is replaced at its provider, and
-        the owner of the inbox has to ask Hugging Face to remove the pull request for good. NOT tried against the real Hub yet."""
+        the owner of the inbox has to ask Hugging Face to remove the pull request for good. Tried on the real Hub (2027-01-01):
+        the head is emptied, the history of the pull request's ref is squashed, and the earlier commit is STILL readable by its id."""
         from huggingface_hub import CommitOperationDelete  # lazy
         ref = f"refs/pr/{num}"
         try:
@@ -403,6 +404,11 @@ class HFHub:
             if tops:
                 self._api().create_commit(repo_id=self._id(repo), repo_type=self._kind(repo), revision=ref, commit_message="files removed by a maintainer",
                                           operations=[CommitOperationDelete(path_in_repo="submissions/", is_folder=True)])
+                try:   # the ref then lists one commit only; the old one is no longer linked from it (but still readable by id)
+                    self._api().super_squash_history(repo_id=self._id(repo), repo_type=self._kind(repo), branch=ref,
+                                                     commit_message="history removed by a maintainer")
+                except Exception:   # noqa: BLE001  best effort, the answer below does not depend on it
+                    pass
         finally:
             self.close_pr(repo, num, reason)
         return False

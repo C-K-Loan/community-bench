@@ -1,6 +1,6 @@
 # Inbox threat model (Mobile Harness Leaderboard community flow)
 
-State: design and local tests only. Nothing is public yet; the real Hub path has never been used.
+State: tested locally and rehearsed once on the real Hub with a dummy pull request (2027-01-01).
 
 ## What the inbox is
 One public Hugging Face dataset. A contributor opens one pull request that adds one folder
@@ -37,7 +37,7 @@ a manifest and a meta file. Two more public datasets hold what we accept (runs, 
 ## Open points (honest)
 - A pull request on a public dataset is visible to everyone the moment it is opened, before any check. A leaked
   key in it is public; our removal only cleans the head, the Hub keeps history. The guide warns about this.
-- The Hub-side removal and the GitHub workflow variant are written but never tried against the real Hub.
+- The GitHub workflow variant is written but never tried. The Hub-side removal is tried; its limit is in "Takedown".
 - bubblewrap needs unprivileged user namespaces on the host; the watcher refuses to check without the sandbox.
 - Maintainer reruns of a sample run a contributor's harness code. That is a separate step, by hand, and must
   happen in a throwaway machine without lab access. No policy for it is written yet.
@@ -45,15 +45,17 @@ a manifest and a meta file. Two more public datasets hold what we accept (runs, 
 ## Takedown (abusive or illegal content, leaked secrets)
 A pull request is public from the moment it is opened. The three datasets hold nothing private, so a takedown never has to protect
 our own data, only to remove theirs. Steps, fastest first:
-1. Close the pull request and hide it: `python -m cbench --adapter mobile reject <num> --by <maintainer> --reason "..." --secret`
+1. Close the pull request and hide it: `python -m cbench.approve --adapter mobile --hub hf:<owner> --pr <num> --by <maintainer> --reject "..." --secret`
    removes the files from the head of the pull request and closes it. The bot's comment says why, without repeating the content.
-2. If the content must be gone from history as well (illegal content, a live key): delete the pull request's git ref with the Hub's
-   own tools as the dataset owner, or report it to the Hub (`Report` on the discussion); the Hub can remove a ref that we cannot.
-3. If step 2 is not possible fast enough: set the inbox dataset to private. This stops the flow for everyone until it is public again,
-   and is the emergency brake.
+2. What step 1 does not do (tried on the real Hub, 2027-01-01, private dataset, dummy pull request): the earlier commit of the
+   pull request stays readable by its commit id, also after the history of its ref was squashed. The Hub offers the owner no call
+   that removes it. So for content that must be gone (illegal content, a live key): report it to the Hub (`Report` on the
+   discussion), and use step 3 until they have removed it.
+3. Emergency brake: set the inbox dataset to private (one setting, as the owner). Nothing in it is readable from outside then.
+   This stops the flow for everyone until it is public again. Last resort: delete the inbox dataset and create it again; it holds
+   only pull requests, accepted runs live in the other two datasets.
 4. A leaked key is told to its owner in the comment ("replace it at the provider"); removal does not make a key safe again.
-Before the inbox is made public, steps 1 to 3 are tried once on the real Hub with a dummy pull request while the dataset is still
-private. Until that is done, this section is a plan, not a tested procedure.
+Tried on the real Hub before the inbox was made public: step 1 (works as described) and the limits of step 2 (as described).
 
 ## Reruns of a contributor's harness
 A rerun runs code we did not write. Rules:
