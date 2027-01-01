@@ -1,0 +1,338 @@
+{
+ "type": "object",
+ "required": [
+  "schema",
+  "verifier_version",
+  "pr",
+  "sha",
+  "author",
+  "submission_id",
+  "kind",
+  "fake",
+  "verdict",
+  "verdict_source",
+  "checks",
+  "level",
+  "system",
+  "benches",
+  "cells",
+  "n_files",
+  "tree_sha256",
+  "flags",
+  "runner_registered"
+ ],
+ "properties": {
+  "schema": {
+   "enum": [
+    "mhl-report/0.2"
+   ]
+  },
+  "verifier_version": {
+   "type": "string",
+   "maxLength": 40
+  },
+  "pr": {
+   "type": "integer"
+  },
+  "sha": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40,64}$"
+  },
+  "author": {
+   "type": "string",
+   "maxLength": 96
+  },
+  "submission_id": {
+   "type": "string",
+   "maxLength": 60
+  },
+  "kind": {
+   "enum": [
+    "fixed",
+    "other_model",
+    "test"
+   ]
+  },
+  "fake": {
+   "type": "boolean"
+  },
+  "verdict": {
+   "enum": [
+    "pass",
+    "reject",
+    "incomplete"
+   ]
+  },
+  "verdict_source": {
+   "enum": [
+    "claimed"
+   ]
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "note"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,64}$"
+     },
+     "status": {
+      "enum": [
+       "pass",
+       "fail",
+       "flag",
+       "skip"
+      ]
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 300
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "level": {
+   "enum": [
+    "R0",
+    "R1",
+    "R2"
+   ]
+  },
+  "system": {
+   "type": "object",
+   "required": [
+    "system_id",
+    "harness",
+    "harness_version",
+    "harness_public",
+    "harness_repo",
+    "harness_commit",
+    "model",
+    "provider",
+    "endpoint_type",
+    "thinking",
+    "tuned",
+    "tuned_n_tasks",
+    "display_name",
+    "affiliation"
+   ],
+   "properties": {
+    "system_id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "harness": {
+     "type": "string",
+     "maxLength": 60
+    },
+    "harness_version": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "harness_public": {
+     "type": "boolean"
+    },
+    "harness_repo": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200
+    },
+    "harness_commit": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 40
+    },
+    "model": {
+     "type": "string",
+     "maxLength": 120
+    },
+    "provider": {
+     "type": "string",
+     "maxLength": 60
+    },
+    "endpoint_type": {
+     "type": "string",
+     "maxLength": 50
+    },
+    "thinking": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 5
+    },
+    "tuned": {
+     "type": "boolean"
+    },
+    "tuned_n_tasks": {
+     "type": "integer"
+    },
+    "display_name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 80
+    },
+    "affiliation": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 80
+    }
+   },
+   "additionalProperties": false
+  },
+  "benches": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "bench",
+     "cells_full",
+     "planned",
+     "started",
+     "scored",
+     "passed",
+     "excluded",
+     "full",
+     "tokens_in",
+     "tokens_out",
+     "cost_usd",
+     "seconds"
+    ],
+    "properties": {
+     "bench": {
+      "enum": [
+       "androidworld",
+       "mobileworld"
+      ]
+     },
+     "cells_full": {
+      "type": "integer"
+     },
+     "planned": {
+      "type": "integer"
+     },
+     "started": {
+      "type": "integer"
+     },
+     "scored": {
+      "type": "integer"
+     },
+     "passed": {
+      "type": "integer"
+     },
+     "excluded": {
+      "type": "integer"
+     },
+     "full": {
+      "type": "boolean"
+     },
+     "tokens_in": {
+      "type": "integer"
+     },
+     "tokens_out": {
+      "type": "integer"
+     },
+     "cost_usd": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "seconds": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "cells": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "bench",
+     "task",
+     "seed",
+     "attempt",
+     "outcome",
+     "passed",
+     "scored",
+     "flags",
+     "traj_sha256"
+    ],
+    "properties": {
+     "bench": {
+      "enum": [
+       "androidworld",
+       "mobileworld"
+      ]
+     },
+     "task": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{2,80}$"
+     },
+     "seed": {
+      "type": "integer"
+     },
+     "attempt": {
+      "type": "integer"
+     },
+     "outcome": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "passed": {
+      "type": "boolean"
+     },
+     "scored": {
+      "type": "boolean"
+     },
+     "flags": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 40
+      }
+     },
+     "traj_sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "n_files": {
+   "type": "integer"
+  },
+  "tree_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "flags": {
+   "type": "integer"
+  },
+  "runner_registered": {
+   "type": "boolean"
+  }
+ },
+ "additionalProperties": false
+}

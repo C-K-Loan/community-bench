@@ -1,0 +1,103 @@
+{
+ "type": "object",
+ "required": [
+  "schema_version",
+  "name",
+  "version",
+  "repo",
+  "commit",
+  "public",
+  "license",
+  "agent_kind",
+  "tools",
+  "tool_names_public",
+  "prompt_sha256",
+  "screen_input",
+  "action_budget_rule",
+  "retries_on_provider_error",
+  "changes_to_runner"
+ ],
+ "properties": {
+  "schema_version": {
+   "enum": [
+    "mhl-harness/0.2"
+   ]
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9 ._-]{1,60}$"
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9 ._+-]{1,40}$"
+  },
+  "repo": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 200
+  },
+  "commit": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9a-f]{40}$"
+  },
+  "public": {
+   "type": "boolean"
+  },
+  "license": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 40
+  },
+  "agent_kind": {
+   "type": "string",
+   "pattern": "^(single_agent|multi_agent|other:[a-z0-9_-]{1,30})$"
+  },
+  "tools": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "items": {
+    "type": "string",
+    "maxLength": 80
+   }
+  },
+  "tool_names_public": {
+   "type": "boolean"
+  },
+  "prompt_sha256": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "screen_input": {
+   "type": "string",
+   "pattern": "^(screenshot|accessibility_tree|both|other:[a-z0-9_-]{1,30})$"
+  },
+  "action_budget_rule": {
+   "type": "string",
+   "maxLength": 20
+  },
+  "retries_on_provider_error": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 200
+  },
+  "changes_to_runner": {
+   "type": "string",
+   "maxLength": 200
+  }
+ },
+ "additionalProperties": false
+}

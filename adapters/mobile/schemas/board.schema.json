@@ -1,0 +1,351 @@
+{
+ "type": "object",
+ "required": [
+  "schema",
+  "updated",
+  "test_data",
+  "verdict_source",
+  "entries",
+  "changes"
+ ],
+ "properties": {
+  "schema": {
+   "enum": [
+    "mhl-board/0.2"
+   ]
+  },
+  "updated": {
+   "type": "string",
+   "maxLength": 30
+  },
+  "test_data": {
+   "type": "boolean"
+  },
+  "verdict_source": {
+   "enum": [
+    "claimed"
+   ]
+  },
+  "entries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "pr",
+     "author",
+     "kind",
+     "fake",
+     "level",
+     "system",
+     "benches",
+     "flags",
+     "runner_registered",
+     "verdict_source",
+     "rerun",
+     "rank_eligible",
+     "own_runs",
+     "submitted_at",
+     "approved_at",
+     "approved_by",
+     "trace_path"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 160
+     },
+     "status": {
+      "enum": [
+       "pending",
+       "approved"
+      ]
+     },
+     "pr": {
+      "type": "integer"
+     },
+     "author": {
+      "type": "string",
+      "maxLength": 96
+     },
+     "kind": {
+      "enum": [
+       "fixed",
+       "other_model",
+       "test"
+      ]
+     },
+     "fake": {
+      "type": "boolean"
+     },
+     "level": {
+      "enum": [
+       "R0",
+       "R1",
+       "R2",
+       "R3"
+      ]
+     },
+     "system": {
+      "type": "object",
+      "required": [
+       "system_id",
+       "harness",
+       "harness_version",
+       "harness_public",
+       "harness_repo",
+       "harness_commit",
+       "model",
+       "provider",
+       "endpoint_type",
+       "thinking",
+       "tuned",
+       "tuned_n_tasks",
+       "display_name",
+       "affiliation"
+      ],
+      "properties": {
+       "system_id": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "harness": {
+        "type": "string",
+        "maxLength": 60
+       },
+       "harness_version": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "harness_public": {
+        "type": "boolean"
+       },
+       "harness_repo": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 200
+       },
+       "harness_commit": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 40
+       },
+       "model": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "provider": {
+        "type": "string",
+        "maxLength": 60
+       },
+       "endpoint_type": {
+        "type": "string",
+        "maxLength": 50
+       },
+       "thinking": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 5
+       },
+       "tuned": {
+        "type": "boolean"
+       },
+       "tuned_n_tasks": {
+        "type": "integer"
+       },
+       "display_name": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 80
+       },
+       "affiliation": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 80
+       }
+      },
+      "additionalProperties": false
+     },
+     "benches": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "bench",
+        "cells_full",
+        "planned",
+        "started",
+        "scored",
+        "passed",
+        "excluded",
+        "full",
+        "tokens_in",
+        "tokens_out",
+        "cost_usd",
+        "seconds"
+       ],
+       "properties": {
+        "bench": {
+         "enum": [
+          "androidworld",
+          "mobileworld"
+         ]
+        },
+        "cells_full": {
+         "type": "integer"
+        },
+        "planned": {
+         "type": "integer"
+        },
+        "started": {
+         "type": "integer"
+        },
+        "scored": {
+         "type": "integer"
+        },
+        "passed": {
+         "type": "integer"
+        },
+        "excluded": {
+         "type": "integer"
+        },
+        "full": {
+         "type": "boolean"
+        },
+        "tokens_in": {
+         "type": "integer"
+        },
+        "tokens_out": {
+         "type": "integer"
+        },
+        "cost_usd": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "seconds": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "flags": {
+      "type": "integer"
+     },
+     "runner_registered": {
+      "type": "boolean"
+     },
+     "verdict_source": {
+      "enum": [
+       "claimed",
+       "sample_rerun"
+      ]
+     },
+     "rerun": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "required": [
+       "n",
+       "agreed",
+       "drawn_at",
+       "by"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer"
+       },
+       "agreed": {
+        "type": "integer"
+       },
+       "drawn_at": {
+        "type": "string",
+        "maxLength": 30
+       },
+       "by": {
+        "type": "string",
+        "maxLength": 96
+       },
+       "cells": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 120
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "rank_eligible": {
+      "type": "boolean"
+     },
+     "own_runs": {
+      "type": "boolean"
+     },
+     "submitted_at": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "approved_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 30
+     },
+     "approved_by": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 96
+     },
+     "trace_path": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 200
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "date",
+     "text"
+    ],
+    "properties": {
+     "date": {
+      "type": "string",
+      "maxLength": 10
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 200
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ "additionalProperties": false
+}

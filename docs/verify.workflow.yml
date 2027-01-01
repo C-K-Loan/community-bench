@@ -1,0 +1,59 @@
+# TEMPLATE for .github/workflows/verify.yml of a repo that holds the core and one adapter (here: mobile).
+# Checks one submission. Started by `python -m cbench.run_github` on the maintainer's machine, which has already fetched the
+# files and put them into a release of this repo. This job has no login of any kind: it checks and leaves a report.
+# Publishing happens on the maintainer's machine. Started by hand or by the watcher only: a pull request on GitHub never
+# reaches it. Every action is pinned by its full commit SHA. The mobile check needs nothing but Python: no packages, no secret.
+name: verify
+run-name: "verify pr ${{ inputs.pr }} ${{ inputs.sha }}"
+on:
+  workflow_dispatch:
+    inputs:
+      pr: {description: "pull request number in the inbox", required: true, type: string}
+      sha: {description: "commit sha of the pull request", required: true, type: string}
+      author: {description: "pull request author (Hugging Face user name)", required: true, type: string}
+permissions: {}
+concurrency:
+  group: verify-pr-${{ inputs.pr }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read  # only to read this repo and its release files
+    env:
+      PR: ${{ inputs.pr }}
+      SHA: ${{ inputs.sha }}
+      AUTHOR: ${{ inputs.author }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - name: get the fetched submission
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$PR" =~ ^[0-9]{1,6}$ && "$SHA" =~ ^[0-9a-f]{40,64}$ ]]
+          gh release download "intake-$PR-${SHA:0:12}" --repo "$GITHUB_REPOSITORY" --pattern submission.tar.gz --dir "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/in"
+          tar -xzf "$RUNNER_TEMP/submission.tar.gz" -C "$RUNNER_TEMP/in" --no-same-owner
+      - name: tools for the sandbox (outside it; no submission code runs here)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0  # Ubuntu 24.04 blocks bubblewrap otherwise
+      - name: verify inside the sandbox (no network, empty environment, read-only inputs)
+        env:
+          SANDBOX_TIMEOUT: "1800"
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          bash "$PWD/cbench/sandbox.sh" --in "$RUNNER_TEMP/in" --out "$RUNNER_TEMP/out" --adapter mobile \
+            --pr "$PR" --sha "$SHA" --author "$AUTHOR" || echo "the sandbox stopped with code $?"
+      - name: outside the sandbox, one small and valid report, or a plain "it did not finish"
+        run: python3 -m cbench.last_check "$RUNNER_TEMP/out/report.json" --adapter mobile --pr "$PR" --sha "$SHA" --author "$AUTHOR"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: report
+          path: ${{ runner.temp }}/out/report.json
+          if-no-files-found: error
+          retention-days: 14

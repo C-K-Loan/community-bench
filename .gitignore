@@ -1,0 +1,5 @@
+adapters/weightbench/upstream
+__pycache__/
+*.pyc
+*.private.md
+.playwright-mcp/

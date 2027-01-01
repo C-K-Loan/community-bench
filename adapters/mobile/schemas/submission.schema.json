@@ -1,0 +1,338 @@
+{
+ "type": "object",
+ "required": [
+  "schema_version",
+  "submission_id",
+  "submitter",
+  "display_name",
+  "affiliation",
+  "contact",
+  "kind",
+  "system_id",
+  "benchmarks",
+  "model",
+  "runner",
+  "cost",
+  "tuned_on_benchmark",
+  "task_specific_assets",
+  "operator",
+  "skill_version",
+  "attestation",
+  "created_at"
+ ],
+ "properties": {
+  "schema_version": {
+   "enum": [
+    "mhl-submission/0.2"
+   ]
+  },
+  "submission_id": {
+   "type": "string",
+   "pattern": "^[0-9]{8}-[a-z0-9-]{3,40}$"
+  },
+  "submitter": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+  },
+  "display_name": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 80
+  },
+  "affiliation": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 80
+  },
+  "contact": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 80
+  },
+  "kind": {
+   "enum": [
+    "fixed",
+    "other_model",
+    "test"
+   ]
+  },
+  "system_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9.-]{3,40}$"
+  },
+  "benchmarks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "bench",
+     "cells_planned",
+     "cells_started"
+    ],
+    "properties": {
+     "bench": {
+      "enum": [
+       "androidworld",
+       "mobileworld"
+      ]
+     },
+     "cells_planned": {
+      "type": "integer"
+     },
+     "cells_started": {
+      "type": "integer"
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "model": {
+   "type": "object",
+   "required": [
+    "id",
+    "provider",
+    "endpoint_type",
+    "thinking",
+    "quantization",
+    "weights",
+    "temperature",
+    "top_p",
+    "max_output_tokens",
+    "sampling_seed",
+    "output_terms_url",
+    "output_terms_checked_at",
+    "share_allowed"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "maxLength": 120
+    },
+    "provider": {
+     "type": "string",
+     "maxLength": 60
+    },
+    "endpoint_type": {
+     "type": "string",
+     "pattern": "^(openai_chat_completions|anthropic_messages|other:[a-z0-9_-]{1,30})$"
+    },
+    "thinking": {
+     "enum": [
+      "off",
+      "on",
+      null
+     ]
+    },
+    "quantization": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 30
+    },
+    "weights": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "temperature": {
+     "type": [
+      "number",
+      "string",
+      "null"
+     ],
+     "maxLength": 40
+    },
+    "top_p": {
+     "type": [
+      "number",
+      "string",
+      "null"
+     ],
+     "maxLength": 40
+    },
+    "max_output_tokens": {
+     "type": [
+      "number",
+      "string",
+      "null"
+     ],
+     "maxLength": 40
+    },
+    "sampling_seed": {
+     "type": [
+      "number",
+      "string",
+      "null"
+     ],
+     "maxLength": 40
+    },
+    "output_terms_url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 300
+    },
+    "output_terms_checked_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 30
+    },
+    "share_allowed": {
+     "enum": [
+      "yes",
+      "unknown"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "runner": {
+   "type": "object",
+   "required": [
+    "repo",
+    "commits",
+    "clean"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "repo": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "commits": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+     }
+    },
+    "clean": {
+     "enum": [
+      true
+     ]
+    }
+   }
+  },
+  "cost": {
+   "type": "object",
+   "required": [
+    "currency",
+    "price_per_million",
+    "price_source",
+    "cache_discount_applied",
+    "bench_only_costs_removed"
+   ],
+   "properties": {
+    "currency": {
+     "enum": [
+      "USD"
+     ]
+    },
+    "price_per_million": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "price_source": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "cache_discount_applied": {
+     "type": "boolean"
+    },
+    "bench_only_costs_removed": {
+     "enum": [
+      true
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "tuned_on_benchmark": {
+   "type": "object",
+   "required": [
+    "value",
+    "n_tasks",
+    "note"
+   ],
+   "properties": {
+    "value": {
+     "type": "boolean"
+    },
+    "n_tasks": {
+     "type": "integer"
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200
+    }
+   },
+   "additionalProperties": false
+  },
+  "task_specific_assets": {
+   "type": "boolean"
+  },
+  "operator": {
+   "enum": [
+    "human",
+    "agent",
+    "agent_with_human_approval"
+   ]
+  },
+  "skill_version": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 20
+  },
+  "attestation": {
+   "type": "object"
+  },
+  "created_at": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "checks": {
+   "type": [
+    "object",
+    "array",
+    "null"
+   ]
+  },
+  "tool": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 40
+  },
+  "redactions": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": {
+    "type": "integer"
+   }
+  }
+ },
+ "additionalProperties": false
+}

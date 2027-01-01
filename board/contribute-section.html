@@ -1,0 +1,88 @@
+<section id="contribute"><div class="head"><div><h2>How to contribute</h2><p>Run your own harness with the public bench runner, send the results and trajectories as a pull request, and a maintainer checks them before a row appears here. Labs with their own phone agent are welcome: beat us on our own board. <strong>Status: the bench runner is not public yet.</strong> Until it is, the dry run is the part you can try; real entries open when the runner is out.</p></div></div><div class="card"><p class="give">Give this skill to your agent: <a href="SKILL_LINK_PLACEHOLDER">link to the skill (placeholder, not live yet)</a></p><p class="give">Its first step is a dry run with a ready-made dummy: two minutes, no model, no emulator, no cost.</p><p class="give">What a community row means: we recompute counts, tokens, cost and budgets from your files. Whether a task passed is reported by your own run, and the row says so, until a maintainer has rerun a random sample of your tasks. Only then can it get a rank.</p></div><div class="card scroll dgc"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 545" role="img" aria-labelledby="dgt dgd" class="dg">
+<title id="dgt">How a harness gets onto the leaderboard</title>
+<desc id="dgd">A contributor runs the public bench runner, exports ATIF trajectories and a manifest, checks them locally and opens a pull request on a public inbox dataset. Our intake fetches that commit, checks it in a sandbox and shows a pending row. A maintainer approves or rejects.</desc>
+<style>.dg text{font-family:var(--body,'Source Sans 3',system-ui,sans-serif);fill:var(--ink,#20231F);font-size:15px}.dg .b{font-weight:700;font-size:17px}.dg .s{font-size:14px;fill:var(--soft,#51564D)}.dg .on{fill:var(--on-pop,#20231F)}.dg .lane{font-family:var(--display,'Lilita One',Impact,sans-serif);font-size:20px;fill:var(--ink,#20231F)}</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink,#20231F)"/></marker></defs>
+<text x="20" y="26" class="lane">1. On the contributor machine</text>
+<rect x="24" y="44" width="250" height="92" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="20" y="40" width="250" height="92" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="145.0" y="71.0" text-anchor="middle" class="b">Their coding agent</text>
+<text x="145.0" y="91.0" text-anchor="middle" class="s">holds the contribution skill</text>
+<text x="145.0" y="111.0" text-anchor="middle" class="s">asks the human first</text>
+<rect x="314" y="44" width="250" height="92" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="310" y="40" width="250" height="92" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="435.0" y="71.0" text-anchor="middle" class="b">Public bench runner</text>
+<text x="435.0" y="91.0" text-anchor="middle" class="s">AndroidWorld: 116 tasks x 3 seeds</text>
+<text x="435.0" y="111.0" text-anchor="middle" class="s">MobileWorld: 80 tasks, one try each</text>
+<rect x="604" y="44" width="250" height="92" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="600" y="40" width="250" height="92" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="725.0" y="71.0" text-anchor="middle" class="b">Export trajectories</text>
+<text x="725.0" y="91.0" text-anchor="middle" class="s">results, recorder logs,</text>
+<text x="725.0" y="111.0" text-anchor="middle" class="s">screenshots, cost</text>
+<rect x="894" y="44" width="250" height="92" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="890" y="40" width="250" height="92" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="1015.0" y="71.0" text-anchor="middle" class="b">Pack + local check</text>
+<text x="1015.0" y="91.0" text-anchor="middle" class="s">same code as intake</text>
+<text x="1015.0" y="111.0" text-anchor="middle" class="s">fix, then ask the human</text>
+<path d="M274 86.0 L306 86.0" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<path d="M564 86.0 L596 86.0" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<path d="M854 86.0 L886 86.0" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<text x="170" y="198" class="lane">2. Pull request, then 3. our intake (nothing submitted is ever run)</text>
+<rect x="24" y="218" width="200" height="92" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="20" y="214" width="200" height="92" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="120.0" y="245.0" text-anchor="middle" class="b">Pull request</text>
+<text x="120.0" y="265.0" text-anchor="middle" class="s">on the public inbox</text>
+<text x="120.0" y="285.0" text-anchor="middle" class="s">dataset, never main</text>
+<rect x="259" y="218" width="200" height="92" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="255" y="214" width="200" height="92" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="355.0" y="245.0" text-anchor="middle" class="b">Watcher</text>
+<text x="355.0" y="265.0" text-anchor="middle" class="s">fetches exactly that</text>
+<text x="355.0" y="285.0" text-anchor="middle" class="s">commit, bytes only</text>
+<rect x="494" y="218" width="200" height="92" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="490" y="214" width="200" height="92" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="590.0" y="245.0" text-anchor="middle" class="b">Sandbox checks</text>
+<text x="590.0" y="265.0" text-anchor="middle" class="s">no network, no token</text>
+<text x="590.0" y="285.0" text-anchor="middle" class="s">the same checks again</text>
+<rect x="729" y="218" width="200" height="92" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="725" y="214" width="200" height="92" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="825.0" y="245.0" text-anchor="middle" class="b">Report</text>
+<text x="825.0" y="265.0" text-anchor="middle" class="s">pass, flag or reject</text>
+<text x="825.0" y="285.0" text-anchor="middle" class="s">and the level R0 to R3</text>
+<rect x="964" y="218" width="200" height="92" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="960" y="214" width="200" height="92" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1060.0" y="245.0" text-anchor="middle" class="b">Gray &quot;pending&quot; row</text>
+<text x="1060.0" y="265.0" text-anchor="middle" class="s">on the board, no rank,</text>
+<text x="1060.0" y="285.0" text-anchor="middle" class="s">no traces shown</text>
+<path d="M224 260.0 L251 260.0" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<path d="M459 260.0 L486 260.0" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<path d="M694 260.0 L721 260.0" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<path d="M929 260.0 L956 260.0" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)"/>
+<path d="M1015.0 138 L1015.0 170 L120.0 170 L120.0 210" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="755.0" y="162" text-anchor="middle" class="s">human says &quot;send PR&quot;</text>
+<path d="M590.0 312 L590.0 340 L120.0 340 L120.0 312" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="375.0" y="364" text-anchor="middle" class="s">on a failed check: comment in the PR, fix, add a commit</text>
+<text x="20" y="400" class="lane">4. Maintainer review, 5. board update</text>
+<rect x="434" y="418" width="340" height="110" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="430" y="414" width="340" height="110" rx="12" fill="var(--pop,#C9F24E)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="600.0" y="444.0" text-anchor="middle" class="b on">Maintainer review</text>
+<text x="600.0" y="464.0" text-anchor="middle" class="s on">clear every flag, read the harness code,</text>
+<text x="600.0" y="484.0" text-anchor="middle" class="s on">read a sample of trajectories,</text>
+<text x="600.0" y="504.0" text-anchor="middle" class="s on">rerun a sample of cells (level R3)</text>
+<path d="M1060.0 312 L1060.0 392 L600 392 L600 410" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)" stroke-linejoin="round"/>
+<rect x="24" y="418" width="330" height="110" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="20" y="414" width="330" height="110" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="185.0" y="444.0" text-anchor="middle" class="b">Approved row</text>
+<text x="185.0" y="464.0" text-anchor="middle" class="s">ATIF + results datasets updated,</text>
+<text x="185.0" y="484.0" text-anchor="middle" class="s">Space shows the row in its list</text>
+<text x="185.0" y="504.0" text-anchor="middle" class="s">and where each verdict is from</text>
+<rect x="854" y="418" width="330" height="110" rx="12" fill="var(--shadow,#20231F)"/>
+<rect x="850" y="414" width="330" height="110" rx="12" fill="var(--surface,#FBFBF4)" stroke="var(--edge,#20231F)" stroke-width="2"/>
+<text x="1015.0" y="444.0" text-anchor="middle" class="b">Rejected</text>
+<text x="1015.0" y="464.0" text-anchor="middle" class="s">entry removed, the reason is</text>
+<text x="1015.0" y="484.0" text-anchor="middle" class="s">written in the pull request</text>
+<text x="1015.0" y="504.0" text-anchor="middle" class="s">fix and send again</text>
+<path d="M426 469 L356 469" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="392" y="454" text-anchor="middle" class="s">approve</text>
+<path d="M774 469 L844 469" stroke="var(--ink,#20231F)" stroke-width="2.2" fill="none" marker-end="url(#ah)" stroke-linejoin="round"/>
+<text x="810" y="454" text-anchor="middle" class="s">reject</text>
+</svg></div></section>
